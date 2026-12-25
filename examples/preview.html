@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unified ERP UI — Live 12-Theme Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/erp-utilitarian.css">
+  <script src="../js/erp-theme-umd.js"></script>
+  <script>window.DelanErpTheme.init('cerulean');</script>
+</head>
+<body>
+  <div class="erp-app">
+    <aside class="erp-sidebar">
+      <div class="erp-brand">
+        <div class="erp-brand-name">UNIFIED ERP UI</div>
+        <div class="erp-brand-sub">Design System Reference</div>
+      </div>
+      <div class="erp-nav-section">
+        <div class="erp-nav-section-title">Overview</div>
+        <a href="#dashboard" class="erp-nav-item active">Executive Dashboard</a>
+        <a href="#ledger" class="erp-nav-item">Financial Ledger</a>
+        <a href="#reports" class="erp-nav-item">Reports &amp; KPIs</a>
+      </div>
+      <div class="erp-nav-section">
+        <div class="erp-nav-section-title">Operations</div>
+        <a href="#orders" class="erp-nav-item">Orders</a>
+        <a href="#inventory" class="erp-nav-item">Inventory</a>
+        <a href="#users" class="erp-nav-item">Users &amp; Roles</a>
+      </div>
+    </aside>
+
+    <div class="erp-main">
+      <header class="erp-topbar">
+        <div style="font-size:12px;color:var(--erp-muted);font-weight:600;">Workspace: <strong style="color:var(--erp-heading);">Global HQ</strong></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <label for="themePicker" style="font-size:11.5px;color:var(--erp-muted);font-weight:600;">Theme:</label>
+          <select id="themePicker" class="erp-search" style="min-width:165px;height:30px;font-size:12px;"></select>
+          <button type="button" class="erp-btn erp-btn-primary" style="min-height:30px;">New Entry</button>
+        </div>
+      </header>
+
+      <main class="erp-shell">
+        <div class="erp-bar">
+          <div>
+            <h1 class="erp-title">Financial Dashboard</h1>
+            <div class="erp-meta">Live preview of the 4px flat panel, hairline border, and tabular-nums ledger aesthetic</div>
+          </div>
+          <div class="erp-actions">
+            <div class="erp-segmented">
+              <button type="button">Daily</button>
+              <button type="button">Weekly</button>
+              <button type="button" class="active">Monthly</button>
+              <button type="button">Yearly</button>
+            </div>
+            <button type="button" class="erp-btn">Export CSV</button>
+            <button type="button" class="erp-btn erp-btn-primary">+ Record Payment</button>
+          </div>
+        </div>
+
+        <div class="erp-kpi-grid">
+          <div class="erp-kpi">
+            <div class="erp-kpi-body">
+              <div>
+                <div class="erp-kpi-label">Recognized Revenue</div>
+                <div class="erp-kpi-val">KES 1,428,500</div>
+              </div>
+              <div class="erp-kpi-bars"><span/><span/><span class="is-dark"/><span/><span class="is-dark"/><span/></div>
+            </div>
+            <div class="erp-kpi-foot"><span>+14.2% vs last month</span><a href="#ledger" class="erp-kpi-trend">Ledger →</a></div>
+          </div>
+          <div class="erp-kpi">
+            <div class="erp-kpi-body">
+              <div>
+                <div class="erp-kpi-label">Pending Pipeline</div>
+                <div class="erp-kpi-val">KES 184,200</div>
+              </div>
+              <div class="erp-kpi-bars"><span/><span class="is-dark"/><span/><span/><span class="is-dark"/><span/></div>
+            </div>
+            <div class="erp-kpi-foot"><span>18 awaiting settlement</span><a href="#orders" class="erp-kpi-trend">Review →</a></div>
+          </div>
+          <div class="erp-kpi">
+            <div class="erp-kpi-body">
+              <div>
+                <div class="erp-kpi-label">Operating Expenses</div>
+                <div class="erp-kpi-val">KES 312,900</div>
+              </div>
+              <div class="erp-kpi-bars"><span class="is-dark"/><span/><span/><span class="is-dark"/><span/><span/></div>
+            </div>
+            <div class="erp-kpi-foot"><span>21.9% of gross</span><a href="#reports" class="erp-kpi-trend">Breakdown →</a></div>
+          </div>
+          <div class="erp-kpi">
+            <div class="erp-kpi-body">
+              <div>
+                <div class="erp-kpi-label">Active Accounts</div>
+                <div class="erp-kpi-val">1,248</div>
+              </div>
+              <div class="erp-kpi-bars"><span/><span/><span/><span class="is-dark"/><span/><span class="is-dark"/></div>
+            </div>
+            <div class="erp-kpi-foot"><span>94.1% retention rate</span><a href="#users" class="erp-kpi-trend">Directory →</a></div>
+          </div>
+        </div>
+
+        <div class="erp-grid-12">
+          <div class="erp-col-8">
+            <div class="erp-panel">
+              <div class="erp-panel-head" style="padding-top:0;padding-bottom:0;">
+                <div class="erp-tabs" style="border-bottom:0;">
+                  <button type="button" class="erp-tab active">All Transactions</button>
+                  <button type="button" class="erp-tab">Pending</button>
+                  <button type="button" class="erp-tab">Settled</button>
+                </div>
+                <input type="text" class="erp-search" placeholder="Search invoice..." style="height:26px;min-width:150px;" />
+              </div>
+              <div class="erp-table-wrap">
+                <table class="erp-table">
+                  <thead>
+                    <tr>
+                      <th>Invoice</th>
+                      <th>Date</th>
+                      <th>Account</th>
+                      <th>Method</th>
+                      <th class="num">Amount (KES)</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="erp-mono" style="color:var(--erp-accent);font-weight:700;">INV-2026-0194</td>
+                      <td class="erp-mono" style="color:var(--erp-muted);">2026-12-26</td>
+                      <td style="font-weight:600;color:var(--erp-heading);">Kitengela Branch</td>
+                      <td class="erp-mono">M-PESA</td>
+                      <td class="num" style="font-weight:600;">42,500</td>
+                      <td><span class="erp-status is-ok">Completed</span></td>
+                    </tr>
+                    <tr>
+                      <td class="erp-mono" style="color:var(--erp-accent);font-weight:700;">INV-2026-0193</td>
+                      <td class="erp-mono" style="color:var(--erp-muted);">2026-12-25</td>
+                      <td style="font-weight:600;color:var(--erp-heading);">Athi River Depot</td>
+                      <td class="erp-mono">BANK</td>
+                      <td class="num" style="font-weight:600;">18,900</td>
+                      <td><span class="erp-status is-warn">Pending</span></td>
+                    </tr>
+                    <tr>
+                      <td class="erp-mono" style="color:var(--erp-accent);font-weight:700;">INV-2026-0192</td>
+                      <td class="erp-mono" style="color:var(--erp-muted);">2026-12-25</td>
+                      <td style="font-weight:600;color:var(--erp-heading);">Corporate Fleet Ltd</td>
+                      <td class="erp-mono">M-PESA</td>
+                      <td class="num" style="font-weight:600;">64,000</td>
+                      <td><span class="erp-status is-info">Dispatched</span></td>
+                    </tr>
+                    <tr>
+                      <td class="erp-mono" style="color:var(--erp-accent);font-weight:700;">INV-2026-0191</td>
+                      <td class="erp-mono" style="color:var(--erp-muted);">2026-12-24</td>
+                      <td style="font-weight:600;color:var(--erp-heading);">Walk-in Counter</td>
+                      <td class="erp-mono">CASH</td>
+                      <td class="num" style="font-weight:600;">2,450</td>
+                      <td><span class="erp-status is-err">Cancelled</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="erp-panel-foot">
+                <span>Showing 4 of 128 records</span>
+                <span class="erp-mono">Page 1 / 32</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="erp-col-4">
+            <div class="erp-panel">
+              <div class="erp-panel-head">
+                <h3>Master-Detail Navigation</h3>
+                <span class="erp-status is-ok">Live</span>
+              </div>
+              <div>
+                <button type="button" class="erp-nav-row active">
+                  <div>
+                    <div style="font-weight:600;font-size:12.5px;">Payment Gateway</div>
+                    <div style="font-size:11px;color:var(--erp-muted);">M-Pesa STK &amp; Webhooks</div>
+                  </div>
+                  <span class="erp-status is-ok">Connected</span>
+                </button>
+                <button type="button" class="erp-nav-row">
+                  <div>
+                    <div style="font-weight:600;font-size:12.5px;">Messaging &amp; OTP</div>
+                    <div style="font-size:11px;color:var(--erp-muted);">WhatsApp Cloud API</div>
+                  </div>
+                  <span class="erp-status is-warn">Sandbox</span>
+                </button>
+                <button type="button" class="erp-nav-row">
+                  <div>
+                    <div style="font-weight:600;font-size:12.5px;">Push Notifications</div>
+                    <div style="font-size:11px;color:var(--erp-muted);">Firebase FCM</div>
+                  </div>
+                  <span class="erp-status">Not Set</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var sel = document.getElementById('themePicker');
+      var saved = window.DelanErpTheme.getSaved('cerulean');
+      Object.keys(window.DelanErpTheme.themes).forEach(function (k) {
+        var o = document.createElement('option');
+        o.value = k;
+        o.textContent = window.DelanErpTheme.themes[k].label;
+        if (k === saved) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () {
+        window.DelanErpTheme.apply(sel.value, true);
+      });
+    })();
+  </script>
+</body>
+</html>

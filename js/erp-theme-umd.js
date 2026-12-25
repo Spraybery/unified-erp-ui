@@ -1,0 +1,81 @@
+/* Unified Utilitarian ERP 12-Theme Engine (Vanilla Browser / UMD)
+ * Exposes window.DelanErpTheme = { themes, apply, getSaved, init, STORAGE_KEY }
+ * https://github.com/Spraybery/unified-erp-ui
+ */
+(function (global) {
+  var STORAGE_KEY = 'erp_theme_v1';
+  var THEMES = {
+    cerulean: { label: 'Cerulean (Default)', bg: '#F2F7FA', topbar: '#FAFDFE', surfaceAlt: '#F5F9FC', headBg: '#E9F1F7', border: '#CFE0EC', btnBorder: '#BDD3E3', rowBorder: '#E7F0F6', tabsBg: '#DDE9F2', heading: '#112233', text: '#1B3045', muted: '#4E667D', mono: '#3C5369', rail: '#162636', railBorder: '#22394F', railText: '#E2EDF5', railMuted: '#92ADC4', railHover: '#1E3347', railActive: '#254059', railScroll: '#365B7D', accent: '#0369A1', accentHover: '#075985', accentDark: '#0C4A6E', accentLight: '#38BDF8', accentRing: 'rgba(3, 105, 161, 0.15)' },
+    amber: { label: 'Amber Cocoa (LUZ)', bg: '#F5F2EB', topbar: '#FCFBF8', surfaceAlt: '#FAF8F3', headBg: '#F8F6F0', border: '#DFDAD0', btnBorder: '#D6D0C4', rowBorder: '#F2EFE8', tabsBg: '#E8E3D8', heading: '#1C1917', text: '#1C1917', muted: '#78716C', mono: '#57534E', rail: '#2B2520', railBorder: '#3B332C', railText: '#E7E5E4', railMuted: '#A8A29E', railHover: '#3B332C', railActive: '#3F362E', railScroll: '#574C43', accent: '#B45309', accentHover: '#92400E', accentDark: '#92400E', accentLight: '#F59E0B', accentRing: 'rgba(180, 83, 9, 0.14)' },
+    navy: { label: 'Executive Navy', bg: '#F3F6FA', topbar: '#FBFCFE', surfaceAlt: '#F6F8FC', headBg: '#EBF0F7', border: '#D3DCE8', btnBorder: '#C2CFE0', rowBorder: '#E9EEF6', tabsBg: '#E0E7F2', heading: '#111B2E', text: '#1B2740', muted: '#52627D', mono: '#3F4F6B', rail: '#132038', railBorder: '#1E3254', railText: '#E3EAF5', railMuted: '#93A7C7', railHover: '#1B2D4D', railActive: '#22385E', railScroll: '#355385', accent: '#1D4ED8', accentHover: '#1E40AF', accentDark: '#1E3A8A', accentLight: '#EAB308', accentRing: 'rgba(29, 78, 216, 0.15)' },
+    emerald: { label: 'Emerald Ledger', bg: '#F2F7F5', topbar: '#FCFDFD', surfaceAlt: '#F6FAF8', headBg: '#EAF3EF', border: '#CBD8D3', btnBorder: '#BBCBC5', rowBorder: '#E5EFEA', tabsBg: '#DDE9E4', heading: '#0F172A', text: '#1E293B', muted: '#475569', mono: '#334155', rail: '#0B0F19', railBorder: '#1E293B', railText: '#E2E8F0', railMuted: '#94A3B8', railHover: '#151E30', railActive: '#064E3B', railScroll: '#059669', accent: '#059669', accentHover: '#047857', accentDark: '#047857', accentLight: '#10B981', accentRing: 'rgba(5, 150, 105, 0.16)' },
+    teal: { label: 'Teal Slate', bg: '#F1F7F7', topbar: '#FAFCFC', surfaceAlt: '#F5FAFA', headBg: '#E8F2F2', border: '#CCE0E0', btnBorder: '#BAD3D3', rowBorder: '#E6F0F0', tabsBg: '#DCEAEA', heading: '#0F2429', text: '#193238', muted: '#4D6B70', mono: '#3B575C', rail: '#112A30', railBorder: '#1B3E47', railText: '#E1F0F2', railMuted: '#8FB6BD', railHover: '#183840', railActive: '#1F4752', railScroll: '#2E616E', accent: '#0F766E', accentHover: '#115E59', accentDark: '#115E59', accentLight: '#2DD4BF', accentRing: 'rgba(15, 118, 110, 0.15)' },
+    sage: { label: 'Sage Forest', bg: '#F2F6F3', topbar: '#FAFCFB', surfaceAlt: '#F5F9F6', headBg: '#EDF3EE', border: '#D2DDD5', btnBorder: '#C3D1C7', rowBorder: '#E9F0EB', tabsBg: '#E1EAE4', heading: '#13261F', text: '#1C2E27', muted: '#55695F', mono: '#43574E', rail: '#1B3028', railBorder: '#264237', railText: '#E3EFE9', railMuted: '#9AB8AA', railHover: '#243F34', railActive: '#2B4C3F', railScroll: '#3B6353', accent: '#276749', accentHover: '#1E5039', accentDark: '#1C4A35', accentLight: '#34D399', accentRing: 'rgba(39, 103, 73, 0.15)' },
+    terracotta: { label: 'Terracotta', bg: '#F7F2EE', topbar: '#FCF9F7', surfaceAlt: '#FAF6F3', headBg: '#F4ECE6', border: '#E2D6CE', btnBorder: '#D5C6BC', rowBorder: '#F2EAE4', tabsBg: '#EAE0D8', heading: '#241612', text: '#2D1D18', muted: '#6E5A50', mono: '#59463D', rail: '#3A1F16', railBorder: '#4F2B1F', railText: '#F4EAE4', railMuted: '#C7A89A', railHover: '#4A281D', railActive: '#572F22', railScroll: '#73402F', accent: '#C2410C', accentHover: '#9A3412', accentDark: '#9A3412', accentLight: '#FB923C', accentRing: 'rgba(194, 65, 12, 0.15)' },
+    burgundy: { label: 'Burgundy', bg: '#F7F2F4', topbar: '#FCFAFB', surfaceAlt: '#FAF5F7', headBg: '#F3EAEF', border: '#E1D4D9', btnBorder: '#D4C3CA', rowBorder: '#F1E8EC', tabsBg: '#E8DCE1', heading: '#24131B', text: '#2D1922', muted: '#6E5761', mono: '#57424B', rail: '#361724', railBorder: '#4B2132', railText: '#F3E6EB', railMuted: '#C5A0AE', railHover: '#461F2F', railActive: '#542538', railScroll: '#6F344C', accent: '#9F1239', accentHover: '#831030', accentDark: '#831030', accentLight: '#FB7185', accentRing: 'rgba(159, 18, 57, 0.15)' },
+    indigo: { label: 'Indigo', bg: '#F3F5FA', topbar: '#FBFCFE', surfaceAlt: '#F6F8FC', headBg: '#ECEFF7', border: '#D5DCE8', btnBorder: '#C5CEE0', rowBorder: '#EAEEF6', tabsBg: '#E1E6F0', heading: '#151B33', text: '#1E253E', muted: '#56617D', mono: '#424D69', rail: '#1B213B', railBorder: '#283157', railText: '#E4E8F5', railMuted: '#9CA7C9', railHover: '#252E52', railActive: '#2E3966', railScroll: '#435087', accent: '#4338CA', accentHover: '#3730A3', accentDark: '#312E81', accentLight: '#818CF8', accentRing: 'rgba(67, 56, 202, 0.15)' },
+    violet: { label: 'Violet', bg: '#F6F4FA', topbar: '#FCFBFD', surfaceAlt: '#F8F6FC', headBg: '#EFEBF7', border: '#DCD5E8', btnBorder: '#CEC5E0', rowBorder: '#EEEAF6', tabsBg: '#E5E0F0', heading: '#1E142E', text: '#2A1D3D', muted: '#62547A', mono: '#4E4166', rail: '#251836', railBorder: '#36244F', railText: '#ECE6F5', railMuted: '#B09FC9', railHover: '#312047', railActive: '#3D2859', railScroll: '#563A7D', accent: '#6D28D9', accentHover: '#5B21B6', accentDark: '#4C1D95', accentLight: '#C084FC', accentRing: 'rgba(109, 40, 217, 0.15)' },
+    olive: { label: 'Olive Grove', bg: '#F6F6F0', topbar: '#FCFBF8', surfaceAlt: '#F9F9F4', headBg: '#EFF0E6', border: '#DCDED0', btnBorder: '#CED1BF', rowBorder: '#EFEFE7', tabsBg: '#E6E8DA', heading: '#1D2116', text: '#282E1F', muted: '#606852', mono: '#4C5440', rail: '#24291C', railBorder: '#343B28', railText: '#ECEEE6', railMuted: '#A8B097', railHover: '#2F3624', railActive: '#3A422D', railScroll: '#525E3F', accent: '#4D6B2A', accentHover: '#3D5521', accentDark: '#364B1D', accentLight: '#B5C95A', accentRing: 'rgba(77, 107, 42, 0.15)' },
+    graphite: { label: 'Graphite', bg: '#F4F5F6', topbar: '#FCFCFD', surfaceAlt: '#F7F8F9', headBg: '#ECEEF0', border: '#D7DBE0', btnBorder: '#C6CCD4', rowBorder: '#EBEEF2', tabsBg: '#E2E5EA', heading: '#111827', text: '#1F2937', muted: '#5A6473', mono: '#444E5C', rail: '#1B1E23', railBorder: '#2A2F37', railText: '#E5E7EB', railMuted: '#9CA3AF', railHover: '#252A32', railActive: '#303640', railScroll: '#4B5563', accent: '#334155', accentHover: '#1E293B', accentDark: '#0F172A', accentLight: '#CBD5E1', accentRing: 'rgba(51, 65, 85, 0.14)' }
+  };
+
+  function getSaved(fallback) {
+    try {
+      var saved = global.localStorage.getItem(STORAGE_KEY);
+      if (saved && Object.prototype.hasOwnProperty.call(THEMES, saved)) return saved;
+    } catch (e) {}
+    return fallback && Object.prototype.hasOwnProperty.call(THEMES, fallback) ? fallback : 'cerulean';
+  }
+
+  function apply(themeKey, persist) {
+    var key = Object.prototype.hasOwnProperty.call(THEMES, themeKey) ? themeKey : 'cerulean';
+    var t = THEMES[key];
+    var r = global.document && global.document.documentElement;
+    if (!r) return key;
+
+    r.style.setProperty('--erp-bg', t.bg);
+    r.style.setProperty('--erp-topbar', t.topbar);
+    r.style.setProperty('--erp-surface', '#FFFFFF');
+    r.style.setProperty('--erp-surface-alt', t.surfaceAlt);
+    r.style.setProperty('--erp-head-bg', t.headBg);
+    r.style.setProperty('--erp-border', t.border);
+    r.style.setProperty('--erp-btn-border', t.btnBorder);
+    r.style.setProperty('--erp-row-border', t.rowBorder);
+    r.style.setProperty('--erp-tabs-bg', t.tabsBg);
+    r.style.setProperty('--erp-heading', t.heading);
+    r.style.setProperty('--erp-text', t.text);
+    r.style.setProperty('--erp-muted', t.muted);
+    r.style.setProperty('--erp-mono', t.mono);
+    r.style.setProperty('--erp-rail', t.rail);
+    r.style.setProperty('--erp-rail-border', t.railBorder);
+    r.style.setProperty('--erp-rail-text', t.railText);
+    r.style.setProperty('--erp-rail-muted', t.railMuted);
+    r.style.setProperty('--erp-rail-hover', t.railHover);
+    r.style.setProperty('--erp-rail-active', t.railActive);
+    r.style.setProperty('--erp-rail-scroll', t.railScroll);
+    r.style.setProperty('--erp-accent', t.accent);
+    r.style.setProperty('--erp-accent-hover', t.accentHover);
+    r.style.setProperty('--erp-accent-dark', t.accentDark);
+    r.style.setProperty('--erp-accent-light', t.accentLight);
+    r.style.setProperty('--erp-accent-ring', t.accentRing);
+    r.style.setProperty('--erp-on-accent', '#FFFFFF');
+    r.setAttribute('data-erp-theme', key);
+
+    if (persist !== false) {
+      try { global.localStorage.setItem(STORAGE_KEY, key); } catch (e) {}
+    }
+    return key;
+  }
+
+  function init(fallback) {
+    return apply(getSaved(fallback), false);
+  }
+
+  global.DelanErpTheme = {
+    STORAGE_KEY: STORAGE_KEY,
+    themes: THEMES,
+    getSaved: getSaved,
+    apply: apply,
+    init: init
+  };
+})(window);
