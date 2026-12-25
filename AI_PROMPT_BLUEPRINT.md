@@ -21,7 +21,7 @@ Reference repo: https://github.com/Spraybery/unified-erp-ui
 - Page title: 19px bold (-0.02em). Section/KPI labels: 10.5px-11px uppercase bold (0.05em).
 
 3. LAYOUT & SHELL
-- Deep dark left rail sidebar (264px wide, var(--erp-rail)) with collapsible uppercase section labels, 13px nav text (padding: 8px 14px), and a 3px colored left border (var(--erp-accent-light)) on the active link.
+- Narrow dark left rail sidebar (208px wide, var(--erp-rail)) with collapsible uppercase section labels, 12px nav text (padding: 6px 10px, ellipsis overflow), and a 3px colored left border (var(--erp-accent-light)) on the active link — maximize horizontal space for data.
 - Sticky light top bar (46px, var(--erp-topbar)) with hairline bottom border, context selector on the left, live 12-theme swatch dropdown + user/logout buttons on the right.
 - Main content wrapper (.erp-shell): compact 14px 18px 24px padding, 12px vertical gap.
 - Page header (.erp-bar): title + concise meta line on the left; max 3 clean inline controls on the right (period <select class="erp-select">, icon-only .erp-btn-icon refresh, one .erp-btn-primary action — never dump 6-7 buttons or 4-button Daily/Weekly/Monthly/Yearly bars in the top bar).

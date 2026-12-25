@@ -34,7 +34,7 @@ Always load Google Fonts **`Inter`** (UI copy) and **`JetBrains Mono`** (all num
 ┌───────────────┬─────────────────────────────────────────────────────────┐
 │ Deep Rail     │ Sticky Light Top Bar (46px, var(--erp-topbar))          │
 │ Sidebar       ├─────────────────────────────────────────────────────────┤
-│ (264px)       │ .erp-shell (padding: 14px 18px 24px, gap: 12px)         │
+│ (208px)       │ .erp-shell (padding: 14px 18px 24px, gap: 12px)         │
 │ var(--erp-    │  ┌───────────────────────────────────────────────────┐  │
 │ rail)         │  │ .erp-bar (title + meta left | actions right)      │  │
 │               │  └───────────────────────────────────────────────────┘  │
@@ -100,16 +100,18 @@ Always load Google Fonts **`Inter`** (UI copy) and **`JetBrains Mono`** (all num
 
 ---
 
-## 5. Semantic Status Colors
+## 5. Harmonized Semantic Color System (2026 60-30-10 Standard)
 
-These stay constant across all 12 themes for instant recognition:
+Each of the 12 themes pairs its neutral/accent family with **temperature-matched** confirmation, caution, danger, and info tokens (cool themes use emerald/amber/crimson; warm themes use forest/ochre/brick; earth themes use olive/gold/rust):
 
-| Class | Meaning | Color |
+| Class | Tokens | Meaning |
 | :--- | :--- | :--- |
-| `.erp-status.is-ok` | Completed, active, paid, healthy | `#15803D` |
-| `.erp-status.is-warn` | Pending, low stock, partial, due | `#B45309` |
-| `.erp-status.is-err` | Cancelled, failed, overdue, error | `#B91C1C` |
-| `.erp-status.is-info` | In progress, dispatched, synced | `var(--erp-accent)` |
+| `.erp-status.is-ok` / `.erp-alert-ok` | `--erp-ok`, `--erp-ok-bg`, `--erp-ok-border`, `--erp-ok-icon` | Completed, active, paid, verified |
+| `.erp-status.is-warn` / `.erp-alert-warn` | `--erp-warn`, `--erp-warn-bg`, `--erp-warn-border`, `--erp-warn-icon` | Pending, low stock, partial, due |
+| `.erp-status.is-err` / `.erp-alert-err` | `--erp-err`, `--erp-err-bg`, `--erp-err-border`, `--erp-err-icon` | Cancelled, failed, overdue, danger |
+| `.erp-status.is-info` / `.erp-alert-info` | `--erp-info`, `--erp-info-bg`, `--erp-info-border`, `--erp-info-icon` | In progress, dispatched, synced |
+
+Every `.erp-status` includes a subtle `5px` dot paired with text so color is never the sole indicator (WCAG-safe without loud pill boxes).
 
 ---
 

@@ -31,6 +31,11 @@
   --erp-accent-light: #38BDF8;
   --erp-accent-ring: rgba(3, 105, 161, 0.15);
   --erp-on-accent: #FFFFFF;
+  /* 2026 Harmonized semantic tokens */
+  --erp-ok: #065F46;   --erp-ok-bg: #ECFDF5;   --erp-ok-border: #A7F3D0;   --erp-ok-icon: #059669;
+  --erp-warn: #92400E; --erp-warn-bg: #FFFBEB; --erp-warn-border: #FDE68A; --erp-warn-icon: #D97706;
+  --erp-err: #991B1B;  --erp-err-bg: #FEF2F2;  --erp-err-border: #FECACA;  --erp-err-icon: #DC2626;
+  --erp-info: #075985; --erp-info-bg: #F0F9FF; --erp-info-border: #BAE6FD; --erp-info-icon: #0284C7;
 }
 
 *, *::before, *::after {
@@ -55,8 +60,8 @@ html, body {
 }
 
 .erp-sidebar {
-  width: 264px;
-  min-width: 264px;
+  width: 208px;
+  min-width: 208px;
   flex-shrink: 0;
   background: var(--erp-rail);
   border-right: 1px solid var(--erp-rail-border);
@@ -69,7 +74,7 @@ html, body {
   overflow-y: auto;
 }
 
-.erp-sidebar::-webkit-scrollbar { width: 5px; }
+.erp-sidebar::-webkit-scrollbar { width: 4px; }
 .erp-sidebar::-webkit-scrollbar-track { background: transparent; }
 .erp-sidebar::-webkit-scrollbar-thumb {
   background: var(--erp-rail-scroll);
@@ -117,13 +122,16 @@ html, body {
 .erp-nav-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
+  gap: 8px;
+  padding: 6px 10px;
   color: var(--erp-rail-text);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   text-decoration: none;
   border-left: 3px solid transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: background-color 120ms ease, color 120ms ease;
 }
 
@@ -620,29 +628,32 @@ html, body {
 }
 
 .erp-table th {
-  padding: 8px 10px;
+  padding: 7px 9px;
   border: 0;
   border-bottom: 1px solid var(--erp-border);
   background: var(--erp-head-bg);
   color: var(--erp-muted);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  white-space: nowrap;
+  line-height: 1.25;
+  white-space: normal;
+  word-break: normal;
 }
 
 .erp-table td {
-  min-height: 36px;
-  padding: 7px 10px;
+  min-height: 34px;
+  padding: 6px 9px;
   border: 0;
   border-bottom: 1px solid var(--erp-row-border);
   background: var(--erp-surface);
   vertical-align: middle;
+  font-size: 12px;
   white-space: normal;
   word-break: break-word;
   overflow-wrap: anywhere;
-  line-height: 1.35;
+  line-height: 1.32;
 }
 
 .erp-table td.erp-nowrap,
@@ -744,12 +755,46 @@ html, body {
 .erp-table tbody tr:last-child td { border-bottom: 0; }
 .erp-table tbody tr:hover td { background: var(--erp-surface-alt); }
 
-/* Plain colored text statuses inside tables */
-.erp-status { font-size: 11.5px; font-weight: 600; color: var(--erp-muted); }
-.erp-status.is-ok   { color: #15803D; }
-.erp-status.is-warn { color: #B45309; }
-.erp-status.is-err  { color: #B91C1C; }
-.erp-status.is-info { color: var(--erp-accent); }
+/* Harmonized semantic text statuses (paired w/ subtle 5px dot) */
+.erp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--erp-muted);
+}
+.erp-status::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+.erp-status.is-ok   { color: var(--erp-ok); }
+.erp-status.is-warn { color: var(--erp-warn); }
+.erp-status.is-err  { color: var(--erp-err); }
+.erp-status.is-info { color: var(--erp-info); }
+
+.erp-alert-ok, .erp-alert-warn, .erp-alert-err, .erp-alert-info {
+  border-radius: 4px;
+  padding: 7px 12px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+}
+.erp-alert-ok   { background: var(--erp-ok-bg);   border-color: var(--erp-ok-border);   color: var(--erp-ok); }
+.erp-alert-warn { background: var(--erp-warn-bg); border-color: var(--erp-warn-border); color: var(--erp-warn); }
+.erp-alert-err  { background: var(--erp-err-bg);  border-color: var(--erp-err-border);  color: var(--erp-err); }
+.erp-alert-info { background: var(--erp-info-bg); border-color: var(--erp-info-border); color: var(--erp-info); }
+
+@media (min-width: 900px) {
+  .erp-table-wrap { overflow-x: visible; }
+}
 
 /* ── Master-Detail List Row ──────────────────────────────────────────────── */
 .erp-nav-row {
