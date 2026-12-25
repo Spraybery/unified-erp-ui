@@ -30,7 +30,8 @@ Reference repo: https://github.com/Spraybery/unified-erp-ui
 - KPI strip (.erp-kpi-grid): ONE connected 4-column box separated by 1px vertical hairline dividers (NOT 4 floating cards). Each cell has label + JetBrains Mono figure + 6-bar micro-sparkline + hairline footer link.
 - Split grids (.erp-grid-12): 8/4 or 7/5 ratios collapsing to 12 columns below 1100px.
 - Panels (.erp-panel): tinted header bar (.erp-panel-head, 38px) + clean body or full-bleed dense table + optional footer (.erp-panel-foot).
-- Tables (.erp-table): 36px rows, 1px row hairlines, hover tint, no avatars/badges clutter.
+- Tables (.erp-table): 36px min-height rows, 1px row hairlines, hover tint, no avatars/badges clutter. Cells wrap cleanly (white-space: normal; overflow-wrap: anywhere) with zero horizontal scroll on desktop. Stack secondary details (email/phone/role) under the primary name using .erp-cell-sub instead of adding extra columns.
+- Single full-width list per view: NEVER place two data tables side by side. Use one full-width .erp-panel with inline sub-tabs (.erp-tabs inside .erp-panel-head) so admins always have one clear focus.
 - Complex settings/configuration pages: Master-detail layout (.erp-col-4 checklist rows with .erp-nav-row on the left + .erp-col-8 single focused form on the right). Never stack 8+ forms on one page.
 - Navigation within a page: underline tabs (.erp-tabs / .erp-tab) with 2px accent bottom border.
 

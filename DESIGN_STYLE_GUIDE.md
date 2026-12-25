@@ -77,7 +77,9 @@ Always load Google Fonts **`Inter`** (UI copy) and **`JetBrains Mono`** (all num
 
 ### Dense Data Tables (`.erp-table`)
 - Header row: `var(--erp-head-bg)`, `10.5px` uppercase, `1px solid var(--erp-border)` bottom border.
-- Body rows: `36px` height, `1px solid var(--erp-row-border)` bottom border, hover tint `var(--erp-surface-alt)`.
+- Body rows: `min-height: 36px`, `1px solid var(--erp-row-border)` bottom border, hover tint `var(--erp-surface-alt)`.
+- **Zero horizontal scrolling on desktop:** Body cells wrap naturally (`white-space: normal; overflow-wrap: anywhere;`), while only headers, `.num`, `.erp-nowrap`, and `.erp-col-action` stay single-line. Stack secondary identifiers (email, phone, role) beneath the primary name using `.erp-cell-sub` instead of adding extra wide columns.
+- **Single full-width table per view:** Never place two data tables side by side on one row. Use ONE full-width `.erp-panel` with inline `.erp-tabs` inside `.erp-panel-head` so the user always knows where to look and every column has room to breathe.
 - Always right-align money, quantities, percentages, and counts with `.num`.
 - Never put colored pill badges, stacked avatars, or nested cards inside table cells.
 

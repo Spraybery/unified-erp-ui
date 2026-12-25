@@ -453,7 +453,13 @@ html, body {
   align-items: center;
   gap: 2px;
   border-bottom: 1px solid var(--erp-border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+
+.erp-tabs::-webkit-scrollbar { display: none; }
 
 .erp-tab {
   display: inline-flex;
@@ -530,7 +536,7 @@ html, body {
 }
 
 .erp-table th {
-  padding: 8px 12px;
+  padding: 8px 10px;
   border: 0;
   border-bottom: 1px solid var(--erp-border);
   background: var(--erp-head-bg);
@@ -543,13 +549,37 @@ html, body {
 }
 
 .erp-table td {
-  height: 36px;
-  padding: 7px 12px;
+  min-height: 36px;
+  padding: 7px 10px;
   border: 0;
   border-bottom: 1px solid var(--erp-row-border);
   background: var(--erp-surface);
   vertical-align: middle;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.erp-table td.erp-nowrap,
+.erp-table td.erp-col-action {
   white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.erp-table td.erp-col-action {
+  text-align: right;
+  width: 1%;
+}
+
+.erp-cell-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--erp-muted);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  margin-top: 1px;
+  overflow-wrap: anywhere;
 }
 
 .erp-table th.num,
@@ -557,6 +587,9 @@ html, body {
   text-align: right;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .erp-table tbody tr:last-child td { border-bottom: 0; }
