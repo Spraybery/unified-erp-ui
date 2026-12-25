@@ -32,6 +32,8 @@ Reference repo: https://github.com/Spraybery/unified-erp-ui
 - Panels (.erp-panel): tinted header bar (.erp-panel-head, 38px) + clean body or full-bleed dense table + optional footer (.erp-panel-foot).
 - Tables (.erp-table): 36px min-height rows, 1px row hairlines, hover tint, no avatars/badges clutter. Cells wrap cleanly (white-space: normal; overflow-wrap: anywhere) with zero horizontal scroll on desktop. Stack secondary details (email/phone/role) under the primary name using .erp-cell-sub instead of adding extra columns.
 - Single full-width list per view: NEVER place two data tables side by side. Use one full-width .erp-panel with inline sub-tabs (.erp-tabs inside .erp-panel-head) so admins always have one clear focus.
+- Right-clustered metrics: Cap .erp-shell at max-width: 1360px and put .erp-col-tight (width: 1%; white-space: nowrap) on compact metric/status/date/action columns so only the primary Name column expands (no giant empty voids between sparse columns). Add inline .erp-bar-track / .erp-bar-fill micro-bars for spend/share/stock columns.
+- Shortcut navigation: NEVER build bulky 6-card "Quick Modules" grids on dashboards. Use one flat hairline .erp-quick-strip row with compact .erp-quick-link buttons beneath the KPI strip.
 - Complex settings/configuration pages: Master-detail layout (.erp-col-4 checklist rows with .erp-nav-row on the left + .erp-col-8 single focused form on the right). Never stack 8+ forms on one page.
 - Navigation within a page: underline tabs (.erp-tabs / .erp-tab) with 2px accent bottom border.
 

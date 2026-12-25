@@ -162,6 +162,8 @@ html, body {
 
 /* ── Content Shell & Header Bar ──────────────────────────────────────────── */
 .erp-shell {
+  max-width: 1360px;
+  width: 100%;
   padding: 14px 18px 24px;
   color: var(--erp-text);
   background: var(--erp-bg);
@@ -572,6 +574,71 @@ html, body {
   text-align: right;
   width: 1%;
 }
+
+/* Bank-ledger right-clustered tight columns — only the primary column expands */
+.erp-table th.erp-col-tight,
+.erp-table td.erp-col-tight {
+  width: 1%;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  padding-left: 14px;
+  padding-right: 12px;
+}
+
+.erp-table th.erp-col-bar,
+.erp-table td.erp-col-bar {
+  width: 112px;
+  white-space: nowrap;
+}
+
+.erp-bar-track {
+  display: inline-block;
+  width: 100%;
+  max-width: 96px;
+  height: 5px;
+  background: var(--erp-tabs-bg);
+  border-radius: 2px;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.erp-bar-fill {
+  height: 100%;
+  background: var(--erp-accent);
+  border-radius: 2px;
+}
+
+/* Minimal hairline shortcut strip (replaces bulky module card grids) */
+.erp-quick-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--erp-surface);
+  border: 1px solid var(--erp-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.erp-quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--erp-text);
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--erp-row-border);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.erp-quick-link:last-child { border-right: 0; }
+.erp-quick-link:hover { background: var(--erp-head-bg); color: var(--erp-accent); }
 
 .erp-cell-sub {
   display: block;

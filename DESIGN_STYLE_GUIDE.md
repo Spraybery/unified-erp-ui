@@ -80,8 +80,12 @@ Always load Google Fonts **`Inter`** (UI copy) and **`JetBrains Mono`** (all num
 - Body rows: `min-height: 36px`, `1px solid var(--erp-row-border)` bottom border, hover tint `var(--erp-surface-alt)`.
 - **Zero horizontal scrolling on desktop:** Body cells wrap naturally (`white-space: normal; overflow-wrap: anywhere;`), while only headers, `.num`, `.erp-nowrap`, and `.erp-col-action` stay single-line. Stack secondary identifiers (email, phone, role) beneath the primary name using `.erp-cell-sub` instead of adding extra wide columns.
 - **Single full-width table per view:** Never place two data tables side by side on one row. Use ONE full-width `.erp-panel` with inline `.erp-tabs` inside `.erp-panel-head` so the user always knows where to look and every column has room to breathe.
+- **Right-clustered bank-ledger columns:** Put `.erp-col-tight` (`width: 1%; white-space: nowrap;`) on compact metric, status, date, and action columns so ONLY the primary Name/Description column absorbs extra width — preventing giant blank gaps between sparse columns. Pair with `.erp-bar-track` / `.erp-bar-fill` micro-bars for spend/stock/share columns, and cap `.erp-shell` at `max-width: 1360px`.
 - Always right-align money, quantities, percentages, and counts with `.num`.
 - Never put colored pill badges, stacked avatars, or nested cards inside table cells.
+
+### Minimal Shortcut Strip (`.erp-quick-strip`)
+- Replace bulky 6-card "Quick Modules" / "Branch Navigation" grids with ONE compact hairline bar (`.erp-quick-strip` + `.erp-quick-link`) directly beneath the KPI strip. One clean horizontal strip saves 200+ vertical pixels above the fold.
 
 ### Underline Tabs (`.erp-tabs` / `.erp-tab`)
 - Clean horizontal tab strip with `2px` bottom indicator in `var(--erp-accent)` on the active tab.
