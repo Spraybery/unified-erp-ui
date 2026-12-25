@@ -34,7 +34,7 @@ Always load Google Fonts **`Inter`** (UI copy) and **`JetBrains Mono`** (all num
 ┌───────────────┬─────────────────────────────────────────────────────────┐
 │ Deep Rail     │ Sticky Light Top Bar (46px, var(--erp-topbar))          │
 │ Sidebar       ├─────────────────────────────────────────────────────────┤
-│ (232px)       │ .erp-shell (padding: 14px 18px 24px, gap: 12px)         │
+│ (264px)       │ .erp-shell (padding: 14px 18px 24px, gap: 12px)         │
 │ var(--erp-    │  ┌───────────────────────────────────────────────────┐  │
 │ rail)         │  │ .erp-bar (title + meta left | actions right)      │  │
 │               │  └───────────────────────────────────────────────────┘  │
@@ -87,8 +87,13 @@ Always load Google Fonts **`Inter`** (UI copy) and **`JetBrains Mono`** (all num
 ### Minimal Shortcut Strip (`.erp-quick-strip`)
 - Replace bulky 6-card "Quick Modules" / "Branch Navigation" grids with ONE compact hairline bar (`.erp-quick-strip` + `.erp-quick-link`) directly beneath the KPI strip. One clean horizontal strip saves 200+ vertical pixels above the fold.
 
-### Underline Tabs (`.erp-tabs` / `.erp-tab`)
-- Clean horizontal tab strip with `2px` bottom indicator in `var(--erp-accent)` on the active tab.
+### Underline Tabs (`.erp-tabs` / `.erp-tab` / `.erp-tab-count`)
+- Clean horizontal tab strip with subtle right hairline dividers inside `.erp-panel-head`, crisp hover surface fill, active white background + `2px` bottom accent indicator in `var(--erp-accent)`.
+- Show live record counts inside a compact monospace `.erp-tab-count` chip (`is-zero` hairline outline when count is `0`) so tabs clearly communicate *"click me — real data is here"* without bulky pills.
+
+### Calm Page Header Controls (`.erp-select` / `.erp-btn-icon`)
+- Keep `.erp-bar .erp-actions` to **at most 3 controls**: period/scope dropdown (`.erp-select`), icon-only refresh button (`.erp-btn-icon`), and one primary action (`.erp-btn-primary`).
+- Replace 4-button `Daily | Weekly | Monthly | Yearly` segmented rows in page headers with a single `<select className="erp-select">`. Never duplicate links that already exist in the sidebar.
 
 ### Master-Detail Settings Screens (`.erp-nav-row`)
 - For dense configuration/keys pages: left column (`.erp-col-4`) lists 1 row per section with status text; right column (`.erp-col-8`) shows ONLY the currently selected configuration panel. Never dump 10 forms onto one screen.

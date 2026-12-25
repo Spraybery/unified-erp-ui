@@ -55,7 +55,8 @@ html, body {
 }
 
 .erp-sidebar {
-  width: 232px;
+  width: 264px;
+  min-width: 264px;
   flex-shrink: 0;
   background: var(--erp-rail);
   border-right: 1px solid var(--erp-rail-border);
@@ -116,10 +117,10 @@ html, body {
 .erp-nav-item {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 7px 12px;
+  gap: 10px;
+  padding: 8px 14px;
   color: var(--erp-rail-text);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   text-decoration: none;
   border-left: 3px solid transparent;
@@ -268,6 +269,38 @@ html, body {
   font-size: 11px;
 }
 
+.erp-btn-icon {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.erp-select {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--erp-btn-border);
+  border-radius: 4px;
+  background: var(--erp-surface);
+  color: var(--erp-heading);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.erp-select:hover {
+  border-color: var(--erp-accent);
+  background: var(--erp-surface-alt);
+}
+
+.erp-select:focus {
+  outline: none;
+  border-color: var(--erp-accent);
+  box-shadow: 0 0 0 2px var(--erp-accent-ring);
+}
+
 /* ── Connected 4-Column KPI Strip with Sparklines ────────────────────────── */
 .erp-kpi-grid {
   display: grid;
@@ -316,6 +349,15 @@ html, body {
   line-height: 1.2;
   letter-spacing: -0.02em;
   white-space: nowrap;
+}
+
+.erp-kpi-val.is-text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .erp-kpi-bars {
@@ -449,11 +491,11 @@ html, body {
   color: var(--erp-muted);
 }
 
-/* ── Underline Tabs ──────────────────────────────────────────────────────── */
+/* ── Underline Tabs — clear click affordance & compact count chips ─────── */
 .erp-tabs {
   display: flex;
-  align-items: center;
-  gap: 2px;
+  align-items: stretch;
+  gap: 0;
   border-bottom: 1px solid var(--erp-border);
   overflow-x: auto;
   overflow-y: hidden;
@@ -466,26 +508,66 @@ html, body {
 .erp-tab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
+  gap: 7px;
+  padding: 10px 14px;
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
   color: var(--erp-muted);
   font-size: 12.5px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   margin-bottom: -1px;
-  transition: color 120ms ease, border-color 120ms ease;
+  transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
 }
 
-.erp-tab:hover { color: var(--erp-heading); }
+.erp-panel-head .erp-tabs { margin-left: -14px; }
+
+.erp-panel-head .erp-tab {
+  border-right: 1px solid var(--erp-row-border);
+  margin-bottom: 0;
+}
+
+.erp-tab:hover {
+  color: var(--erp-heading);
+  background: rgba(15, 23, 42, 0.045);
+  border-bottom-color: var(--erp-btn-border);
+}
 
 .erp-tab.active {
   color: var(--erp-accent);
+  background: var(--erp-surface);
   border-bottom-color: var(--erp-accent);
   font-weight: 700;
+}
+
+.erp-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: var(--erp-tabs-bg);
+  color: var(--erp-heading);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.erp-tab.active .erp-tab-count {
+  background: var(--erp-accent-ring);
+  color: var(--erp-accent-dark);
+}
+
+.erp-tab-count.is-zero {
+  background: transparent;
+  color: var(--erp-muted);
+  border: 1px solid var(--erp-btn-border);
+  font-weight: 500;
 }
 
 /* ── Inputs & Helpers ────────────────────────────────────────────────────── */
